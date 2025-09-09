@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Meu Amor ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 50px 20px;
+    }
+    header h1 {
+      font-size: 3rem;
+      animation: fadeIn 3s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .gallery {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .gallery img {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .love-letter {
+      max-width: 700px;
+      margin: 50px auto;
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    footer {
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+    }
+    /* Corações caindo */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      font-size: 20px;
+      animation: fall 6s linear infinite;
+    }
+    @keyframes fall {
+      0% {transform: translateY(0) rotate(0deg); opacity: 1;}
+      100% {transform: translateY(100vh) rotate(360deg); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Para o Amor da Minha Vida ❤️</h1>
+    <p>Até na faculdade eu só penso em você!</p>
+  </header>
+
+  <section class="gallery">
+    <a href="spotfy.html"><img src="fotos/4.jpeg" alt="Foto 1"></a>
+  </section>
+
+  <section class="love-letter">
+    <h2>💌</h2>
+    <p id="typed-text"></p>
+  </section>
+
+  <footer>
+    <p>Feito com ❤️ só pra você</p>
+  </footer>
+
+  <script>
+    // Efeito de digitação na cartinha
+    const text = "Não existe um momento do meu dia em que você não esteja no meu pensamento";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typed-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    typeWriter();
+
+    // Corações caindo
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>

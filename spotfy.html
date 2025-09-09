@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify Style Player 💜</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #121212;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 50px;
+      scroll-behavior: smooth;
+    }
+    h1 {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      transition: all 0.8s ease-in-out;
+    }
+    .album-art {
+      width: 300px;
+      height: 300px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      margin-top: 50px;
+      margin-bottom: 30px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .album-art.playing {
+      transform: scale(1.05);
+      box-shadow: 0 15px 40px rgba(29, 185, 84, 0.7);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      background: none;
+      border: 2px solid #1db954;
+      color: #1db954;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background-color: #1db954;
+      color: #fff;
+    }
+
+    /* Barra de progresso */
+    .progress-container {
+      width: 80%;
+      max-width: 500px;
+      height: 8px;
+      background: #333;
+      border-radius: 4px;
+      margin-bottom: 50px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .progress {
+      width: 0;
+      height: 100%;
+      background: #1db954;
+      transition: width 0.2s;
+    }
+
+    /* Seção da galeria com tema roxo */
+    .gallery-section {
+      width: 100%;
+      background: linear-gradient(180deg, #121212 0%, #4b0082 50%, #8a2be2 100%);
+      padding: 70px 0;
+      display: flex;
+      justify-content: center;
+      transition: all 1.5s ease-in-out;
+    }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      width: 90%;
+      max-width: 800px;
+    }
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 1s ease-out;
+    }
+    .gallery-item:nth-child(even) {
+      align-items: flex-end;
+      transform: translateX(30px);
+    }
+    .gallery-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .gallery-item img {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>Congratulations - Mac Miller</h1>
+  <img src="fotos/2.jpeg" alt="Album Art" class="album-art" id="albumArt">
+
+  <div class="controls">
+    <button class="btn" id="playPause">Play</button>
+  </div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <audio id="song" src="fotos/Mac Miller - Congratulations feat. Bilal (No Intro).mp3"></audio>
+
+  <!-- Seção da galeria com tema roxo -->
+  <section class="gallery-section">
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="fotos/1.jpeg" alt="Foto 1">
+        <div class="caption">Você foi a melhor coisa que ja me aconteceu</div>
+      </div>
+      <div class="gallery-item">
+        <img src="fotos/2.jpeg" alt="Foto 2">
+        <div class="caption">Eu te amo</div>
+      </div>
+      <div class="gallery-item">
+        <img src="fotos/14.jpeg" alt="Foto 3">
+        <div class="caption">Muitoo</div>
+      </div>
+      <div class="gallery-item">
+        <img src="fotos/4.jpeg" alt="Foto 4">
+        <div class="caption">muiito muito muito, voce não ta entendendo</div>
+      </div>
+      <div class="gallery-item">
+        <img src="fotos/13.jpeg" alt="Foto 5">
+        <div class="caption">Obrigado por tanto💜</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const song = document.getElementById('song');
+    const playPause = document.getElementById('playPause');
+    const albumArt = document.getElementById('albumArt');
+    const progress = document.getElementById('progress');
+    const progressContainer = document.getElementById('progressContainer');
+
+    // Play/Pause
+    playPause.addEventListener('click', () => {
+      if(song.paused){
+        song.play();
+        playPause.textContent = 'Pause';
+        albumArt.classList.add('playing');
+      } else {
+        song.pause();
+        playPause.textContent = 'Play';
+        albumArt.classList.remove('playing');
+      }
+    });
+
+    // Atualizar barra de progresso
+    song.addEventListener('timeupdate', () => {
+      const percent = (song.currentTime / song.duration) * 100;
+      progress.style.width = percent + '%';
+    });
+
+    // Clicar na barra para avançar
+    progressContainer.addEventListener('click', (e) => {
+      const width = progressContainer.clientWidth;
+      const clickX = e.offsetX;
+      const duration = song.duration;
+      song.currentTime = (clickX / width) * duration;
+    });
+
+    // Tocar automaticamente
+    window.onload = () => {
+      song.play().then(() => {
+        playPause.textContent = 'Pause';
+        albumArt.classList.add('playing');
+      }).catch(() => {
+        playPause.textContent = 'Play';
+      });
+    };
+
+    // Animar fotos da galeria ao rolar
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.85;
+      galleryItems.forEach(item => {
+        const itemTop = item.getBoundingClientRect().top;
+        if(itemTop < triggerBottom) {
+          item.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
